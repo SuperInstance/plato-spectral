@@ -5,4 +5,10 @@ edition = "2021"
 license = "MIT"
 description = "Spectral mathematics for PLATO — DFT alert analysis, Fisher metric rooms, conservation laws, Sinkhorn distillation"
 
+repository = "https://github.com/SuperInstance/plato-spectral"
+homepage = "https://github.com/SuperInstance/plato-spectral"
+documentation = "https://docs.rs/plato-spectral"
+readme = "README.md"
+keywords = ["plato", "spectral", "mathematics", "rust"]
+categories = ["mathematics", "science"]
 [dev-dependencies]

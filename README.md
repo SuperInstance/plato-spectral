@@ -105,3 +105,11 @@ println!("Spectral energy: {:.2}", energy);
 ## License
 
 MIT
+
+## Proving ground
+
+Measured on the ProArt proving ground, 2026-12-29:
+
+- cargo test on ProArt (CARGO_BUILD_JOBS=2): 50 passed, 0 failed.
+- cargo clippy --all-targets: rc=0, 3 warning lines.
+- no example/bench in repo; test counts above are the measured record.
