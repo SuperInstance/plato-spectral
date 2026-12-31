@@ -1,7 +1,8 @@
-/// Compute the Fisher information metric (KL divergence approximation) between two room configurations.
+/// Compute the distance between two room configurations.
 ///
 /// Each room is represented as a probability distribution over discrete states.
-/// Returns the symmetric KL divergence: (KL(a||b) + KL(b||a)) / 2.
+/// Returns the symmetric KL divergence: (KL(a||b) + KL(b||a)) / 2. Despite the
+/// name, this is a symmetric KL divergence, not a Fisher information matrix.
 pub fn room_fisher_metric(room_a: &[f64], room_b: &[f64]) -> f64 {
     assert_eq!(
         room_a.len(),

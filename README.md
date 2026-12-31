@@ -1,6 +1,6 @@
 # plato-spectral
 
-> Spectral mathematics for PLATO — DFT alert analysis, Fisher metric rooms, conservation laws, and Sinkhorn optimal transport
+> Spectral mathematics for PLATO — DFT alert analysis, room distance by symmetric KL, conservation laws, and Sinkhorn optimal transport
 
 ## What This Does
 
@@ -12,7 +12,7 @@ Instead of treating monitoring data as flat numbers, plato-spectral treats it as
 
 Think of your alert stream as music. A raw list of alert counts is noise. But run it through a Fourier transform and suddenly you see the rhythm — maybe alerts spike every 4 hours (a cron job), or every Monday (a capacity planning issue). plato-spectral gives you that lens.
 
-Beyond frequency analysis, it borrows from information geometry (Fisher metrics to measure how "far apart" two room configurations are in probability space) and optimal transport (Sinkhorn's algorithm to compute the cheapest way to move probability mass from one distribution to another — which turns out to be the mathematically correct way to compare distributions).
+Beyond frequency analysis, it compares room configurations by symmetric KL divergence — how far apart two probability distributions are — and it uses optimal transport (Sinkhorn's algorithm to compute the cheapest way to move probability mass from one distribution to another — which turns out to be the mathematically correct way to compare distributions).
 
 ## Install
 
@@ -51,7 +51,7 @@ println!("Spectral energy: {:.2}", energy);
 | `identify_dominant_frequencies(samples, threshold_ratio) -> Vec<(f64, f64)>` | Returns (frequency, amplitude) pairs sorted descending by amplitude, filtered above threshold. |
 | `alert_spectral_energy(samples) -> f64` | Total spectral energy via Parseval's theorem. High energy = strong periodic patterns. |
 
-### Fisher Metric Rooms (`fisher_rooms`)
+### Room distance (`fisher_rooms`)
 
 | Function | Description |
 |---|---|
@@ -85,7 +85,7 @@ println!("Spectral energy: {:.2}", energy);
 
 **DFT**: Standard DFT X[k] = Σ x[n]·e^(-2πikn/N), no external dependencies.
 
-**Fisher Metric**: Symmetric KL divergence D_sym = (KL(p‖q) + KL(q‖p))/2 between probability distributions.
+**Room distance**: Symmetric KL divergence D_sym = (KL(p‖q) + KL(q‖p))/2 between probability distributions. The function is named `room_fisher_metric` and the module `fisher_rooms`, but what it computes is a symmetric KL divergence, not a Fisher information matrix.
 
 **Sinkhorn**: Entropic regularized OT. Kernel K[i,j] = e^(-λC[i,j]), dual variables u,v updated iteratively until plan T = diag(u)·K·diag(v) satisfies marginals.
 
@@ -95,12 +95,12 @@ println!("Spectral energy: {:.2}", energy);
 
 - **Parseval's Theorem**: Σ|X[k]|²/N = Σ|x[n]|²
 - **KL Divergence**: D_KL(p‖q) = Σ p_i · ln(p_i/q_i)
-- **Natural Gradient**: ∇̃ = F⁻¹·∇ where F is Fisher information matrix
+- **Natural Gradient**: ∇̃ = F⁻¹·∇ where F is a caller-supplied diagonal Fisher approximation
 - **Wasserstein Distance**: W(p,q) = min_T Σ T[i,j]·C[i,j] subject to marginals
 
 ## Testing
 
-50 tests covering: DFT correctness (DC, Nyquist, known frequencies), Parseval's theorem, Fisher metric symmetry, conservation laws, Sinkhorn convergence/marginals, health decomposition additivity, and full pipeline integration.
+50 tests covering: DFT correctness (DC, Nyquist, known frequencies), Parseval's theorem, room-distance symmetry, conservation laws, Sinkhorn convergence/marginals, health decomposition additivity, and full pipeline integration.
 
 ## License
 
